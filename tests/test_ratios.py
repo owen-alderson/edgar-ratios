@@ -211,4 +211,10 @@ def test_split_after_the_10k_blocks_pe():
 def test_negative_eps_makes_pe_not_meaningful():
     m = market_inputs(inputs(eps_diluted=-1.0, net_income=-100), PRICE, Figure(100, "x", []))
     v = by_name(compute({**inputs(eps_diluted=-1.0, net_income=-100), **m}))["P/E"]
-    assert v.value is None and "negative" in v.reason
+    assert v.value is None and "negative (-$1.00)" in v.reason
+
+
+def test_negative_eps_reason_keeps_the_cents():
+    m = market_inputs(inputs(eps_diluted=-0.42, net_income=-42), PRICE, Figure(100, "x", []))
+    v = by_name(compute({**inputs(eps_diluted=-0.42, net_income=-42), **m}))["P/E"]
+    assert "negative (-$0.42)" in v.reason
