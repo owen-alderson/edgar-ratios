@@ -118,7 +118,7 @@ def main(argv: list[str] | None = None, sec: Sec | None = None, console: Console
         if args.html:
             from .report import to_html
 
-            args.html.write_text(to_html(analyses, commentary.text if commentary else None))
+            args.html.write_text(to_html(analyses, commentary.text if commentary else None), encoding="utf-8")
             err.print(f"Wrote {args.html}")
         return 0
     except (UsageError, config.ConfigError, SecError) as e:

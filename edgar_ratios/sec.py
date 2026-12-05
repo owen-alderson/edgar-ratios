@@ -80,7 +80,7 @@ class Sec:
         path = self.cache_dir / name
         if not self.refresh and path.exists() and self._now() - path.stat().st_mtime < ttl:
             try:
-                return json.loads(path.read_text()), _mtime(path)
+                return json.loads(path.read_text(encoding="utf-8")), _mtime(path)
             except json.JSONDecodeError:
                 pass  # a broken cache file is refetched
         body = self._get(url)

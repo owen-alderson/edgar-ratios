@@ -28,7 +28,7 @@ def _config_path() -> Path:
 
 def _read() -> dict:
     try:
-        return json.loads(_config_path().read_text())
+        return json.loads(_config_path().read_text(encoding="utf-8"))
     except (FileNotFoundError, json.JSONDecodeError):
         return {}
 
@@ -45,7 +45,7 @@ def save_user_agent(value: str) -> None:
     data = _read()
     data["user_agent"] = value
     _config_path().parent.mkdir(parents=True, exist_ok=True)
-    _config_path().write_text(json.dumps(data, indent=2) + "\n")
+    _config_path().write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
 
 
 def user_agent(ask=input, interactive: bool | None = None) -> str:
@@ -73,7 +73,7 @@ def load_env() -> None:
     path = home() / ".env"
     if not path.exists():
         return
-    for line in path.read_text().splitlines():
+    for line in path.read_text(encoding="utf-8").splitlines():
         line = line.strip()
         if line and not line.startswith("#") and "=" in line:
             key, _, value = line.partition("=")
