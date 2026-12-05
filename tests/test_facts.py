@@ -354,6 +354,7 @@ def test_filing_url_points_at_the_filing_index():
 @pytest.mark.parametrize("value,unit,text", [
     (383_285_000_000, "USD", "$383.3B"), (3_933_000_000, "USD", "$3.9B"), (250_000_000, "USD", "$250.0M"),
     (-2_137_000_000, "USD", "-$2.1B"), (5_000, "USD", "$5,000"), (6.13, "USD/shares", "$6.13"),
+    (-0.42, "USD/shares", "-$0.42"),
     (14_594_180_000, "shares", "14,594.2M shares"),
 ])
 def test_fmt_money(value, unit, text):
