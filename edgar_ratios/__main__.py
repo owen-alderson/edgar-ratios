@@ -1,6 +1,7 @@
 """edgar-ratios AAPL [MSFT ...]: financial ratios from SEC filings, every input traceable to its filing."""
 
 import argparse
+import math
 import sys
 from datetime import date
 from pathlib import Path
@@ -42,6 +43,8 @@ def parse_prices(raw: list[str], tickers: list[str], today: date) -> dict[str, P
             number = float(value.replace(",", "").lstrip("$"))
         except ValueError:
             raise UsageError(f"Not a price: {value!r}.") from None
+        if not math.isfinite(number):  # float() accepts "nan" and "inf"
+            raise UsageError(f"Not a price: {value!r}.")
         if number <= 0:
             raise UsageError(f"Price must be positive (got {value}).")
         prices[ticker] = Price(number, today)
