@@ -31,6 +31,8 @@ edgar-ratios = "edgar_ratios.__main__:run"
 
 [project.urls]
 Homepage = "https://github.com/owen-alderson/edgar-ratios"
+Source = "https://github.com/owen-alderson/edgar-ratios"
+Issues = "https://github.com/owen-alderson/edgar-ratios/issues"
 
 [tool.hatch.build.targets.sdist]
 exclude = ["docs/*.gif", "docs/*.png", ".claude"]
