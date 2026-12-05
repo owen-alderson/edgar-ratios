@@ -43,14 +43,14 @@ def test_valid_user_agent(value, ok):
 
 def test_corrupt_config_is_ignored():
     config.home().mkdir(parents=True)
-    (config.home() / "config.json").write_text("{oops")
+    (config.home() / "config.json").write_text("{oops", encoding="utf-8")
     with pytest.raises(config.ConfigError):
         config.user_agent(interactive=False)
 
 
 def test_load_env_does_not_override_existing(monkeypatch):
     config.home().mkdir(parents=True)
-    (config.home() / ".env").write_text("# key\nANTHROPIC_API_KEY='from-file'\nOTHER=1\n")
+    (config.home() / ".env").write_text("# key\nANTHROPIC_API_KEY='from-file'\nOTHER=1\n", encoding="utf-8")
     monkeypatch.setenv("ANTHROPIC_API_KEY", "from-env")
     monkeypatch.delenv("OTHER", raising=False)
     config.load_env()

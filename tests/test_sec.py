@@ -63,7 +63,7 @@ def test_refresh_ignores_the_cache(tmp_path, fetch):
 
 
 def test_broken_cache_file_is_refetched(tmp_path, fetch):
-    (tmp_path / "companyfacts-0000320193.json").write_text("{not json")
+    (tmp_path / "companyfacts-0000320193.json").write_text("{not json", encoding="utf-8")
     data, _ = Sec("T t@example.com", tmp_path, fetch=fetch).company_facts(320193)
     assert data["entityName"] == "Apple Inc."
     assert len(fetch.calls) == 1
