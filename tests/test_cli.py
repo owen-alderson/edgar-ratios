@@ -59,7 +59,7 @@ def test_csv_output(sec, capsys):
 def test_html_report_is_written(sec, tmp_path):
     path = tmp_path / "r.html"
     code, _ = run(["AAPL", "--html", str(path)], sec)
-    assert code == 0 and "Apple Inc." in path.read_text()
+    assert code == 0 and "Apple Inc." in path.read_text(encoding="utf-8")
 
 
 def test_sources_flag(sec):

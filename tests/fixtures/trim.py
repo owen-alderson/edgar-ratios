@@ -37,5 +37,5 @@ def trim(data: dict) -> dict:
 if __name__ == "__main__":
     src, dest = sys.argv[1], sys.argv[2]
     out = Path(__file__).parent / dest
-    out.write_text(json.dumps(trim(json.loads(Path(src).read_text())), separators=(",", ":")))
+    out.write_text(json.dumps(trim(json.loads(Path(src).read_text(encoding="utf-8"))), separators=(",", ":")))
     print(f"{out}: {out.stat().st_size // 1024} KB")
