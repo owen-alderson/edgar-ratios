@@ -133,6 +133,9 @@ def test_ticker_prices_for_several():
     (["227"], ["AAPL", "MSFT"], "TICKER=PRICE"),
     (["NVDA=1"], ["AAPL"], "isn't one of the tickers"),
     (["AAPL=abc"], ["AAPL"], "Not a price"),
+    (["AAPL=nan"], ["AAPL"], "Not a price"),
+    (["inf"], ["AAPL"], "Not a price"),
+    (["AAPL=1e400"], ["AAPL"], "Not a price"),
     (["AAPL=-5"], ["AAPL"], "positive"),
 ])
 def test_bad_prices(raw, tickers, message):
