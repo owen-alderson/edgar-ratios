@@ -169,7 +169,7 @@ def compute(inputs: dict[str, Figure | Missing], valuation_reason: str | None = 
             values.append(Value(ratio, None, f"{label(ratio.denominator)} is zero"))
         elif den.value < 0:
             values.append(Value(ratio, None, f"{label(ratio.denominator)} is negative "
-                                             f"({fmt_money(den.value, 'USD/shares' if ratio.denominator == 'eps_diluted' else 'USD')}), "
+                                             f"({fmt_money(den.value, 'USD/shares' if ratio.denominator == 'eps_for_price' else 'USD')}), "
                                              "so the ratio isn't meaningful"))
         else:
             values.append(Value(ratio, ratio.scale * num.value / den.value))

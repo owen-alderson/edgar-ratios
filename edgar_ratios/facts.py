@@ -164,11 +164,11 @@ def _fits(fact: Fact, instant: bool) -> bool:
 
 
 def fmt_money(value: float, unit: str = "USD") -> str:
-    if unit == "USD/shares":
-        return f"${value:,.2f}"
     if unit == "shares":
         return f"{value / 1e6:,.1f}M shares"
     sign = "-" if value < 0 else ""
+    if unit == "USD/shares":
+        return f"{sign}${abs(value):,.2f}"
     v = abs(value)
     if v >= 1e9:
         return f"{sign}${v / 1e9:,.1f}B"
