@@ -16,7 +16,7 @@ is never guessed, estimated or filled with zero.
 [![PyPI](https://img.shields.io/pypi/v/edgar-ratios)](https://pypi.org/project/edgar-ratios/)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue)
 
-![edgar-ratios demo: Apple's ratios over five fiscal years, then a peer comparison](docs/demo.gif)
+![edgar-ratios demo: Apple's ratios over five fiscal years, then a peer comparison](https://raw.githubusercontent.com/owen-alderson/edgar-ratios/main/docs/demo.gif)
 
 ## Why
 
@@ -116,7 +116,7 @@ flowchart LR
 ```
 
 The data is the SEC's free [XBRL company facts API](https://www.sec.gov/search-filings/edgar-application-programming-interfaces):
-every number each company has tagged in its filings. [`facts.py`](edgar_ratios/facts.py) holds every rule:
+every number each company has tagged in its filings. [`facts.py`](https://github.com/owen-alderson/edgar-ratios/blob/main/edgar_ratios/facts.py) holds every rule:
 
 - **Fiscal years** come from the company's 10-K annual reports, labelled the way the company labels
   them (NVIDIA's "fiscal 2026" ended on 25 January 2026).
@@ -149,7 +149,7 @@ pytest            # 200 tests, no network
 ```
 
 The tests run on real EDGAR data for Apple, Microsoft, NVIDIA, JPMorgan and Alphabet, trimmed to the
-concepts the tool reads ([`tests/fixtures/trim.py`](tests/fixtures/trim.py) rebuilds them). The Claude
+concepts the tool reads ([`tests/fixtures/trim.py`](https://github.com/owen-alderson/edgar-ratios/blob/main/tests/fixtures/trim.py) rebuilds them). The Claude
 tests run the real SDK against a mocked HTTP transport, so the exact request is checked. Releases:
 push a `vX.Y.Z` tag and GitHub Actions publishes to PyPI.
 
