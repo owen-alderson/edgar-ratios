@@ -105,7 +105,7 @@ def test_unknown_company_facts_are_a_clear_error(sec, fetch):
 
 def test_company_without_10ks_is_explained(sec, fetch, tmp_path):
     empty = tmp_path / "empty.json"
-    empty.write_text('{"cik": 320193, "entityName": "Apple Inc.", "facts": {}}')
+    empty.write_text('{"cik": 320193, "entityName": "Apple Inc.", "facts": {}}', encoding="utf-8")
     fetch.routes["https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json"] = empty
     with pytest.raises(SecError, match="no 10-K annual reports"):
         analyze(sec, "AAPL")
